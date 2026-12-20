@@ -1,0 +1,2 @@
+<?php partial('kosong', ['nada' => 'amber', 'ikon' => 'jam', 'judul' => 'Sesi formulir sudah habis', 'teks' => 'Halaman terlalu lama terbuka, jadi demi keamanan formulirnya kami tolak. Muat ulang halaman lalu kirim lagi.', 'aksi' => '<button type="button" class="btn" data-kembali-js>Kembali dan coba lagi</button><a href="/" class="btn abu">Ke beranda</a>']); ?>
+<p class="muted" style="text-align: center; font-size: 11px; padding: 16px">Kode 419</p>

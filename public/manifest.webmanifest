@@ -1,0 +1,16 @@
+{
+  "name": "PANGANOVA — Selamatkan Pangan",
+  "short_name": "PANGANOVA",
+  "description": "Smart Inventory dan Surplus Marketplace untuk mengurangi food waste di ritel pangan.",
+  "lang": "id",
+  "start_url": "/beranda",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#D21F2C",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

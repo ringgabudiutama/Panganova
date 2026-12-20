@@ -1,0 +1,2 @@
+<?php partial('kosong', ['nada' => 'merah', 'ikon' => 'warn', 'judul' => 'Ada yang salah di sistem kami', 'teks' => 'Maaf, permintaanmu gagal diproses. Data dan pesananmu aman. Coba lagi beberapa saat lagi.', 'aksi' => '<button type="button" class="btn" data-muat-ulang>Coba lagi</button><a href="/" class="btn abu">Kembali ke beranda</a>']); ?>
+<p class="muted" style="text-align: center; font-size: 11px; padding: 16px">Kode 500</p>

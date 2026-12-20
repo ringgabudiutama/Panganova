@@ -1,0 +1,2 @@
+<?php partial('kepala', ['judul' => 'Produk', 'kembali' => '/beranda', 'putih' => true]); ?>
+<?php partial('kosong', ['ikon' => 'box', 'judul' => 'Produk ini sudah tidak tersedia', 'teks' => 'Stoknya sudah habis terjual, diturunkan toko, atau sudah melewati tanggal kedaluwarsa. Yuk lihat produk hemat lain di sekitarmu.', 'aksi' => '<a href="/cari?urut=tanggal&hampir=1" class="btn">Cari produk serupa</a><a href="/beranda" class="btn abu">Kembali ke beranda</a>']); ?>

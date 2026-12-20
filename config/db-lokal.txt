@@ -1,0 +1,3 @@
+5432
+postgres
+Ringga27

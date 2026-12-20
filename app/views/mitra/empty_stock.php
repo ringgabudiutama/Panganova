@@ -1,0 +1,2 @@
+<?php partial('kepala', ['judul' => 'Prediksi & saran harga', 'putih' => true]); ?>
+<?php partial('kosong', ['ikon' => 'pred', 'judul' => 'Belum ada stok untuk diprediksi', 'teks' => 'Catat stok dan tanggal kedaluwarsanya dulu. Setelah itu Nova bisa memperkirakan laku dan menyarankan potongan harga.', 'aksi' => '<a href="/mitra/stok/scan" class="btn">' . icon('scan', 18) . 'Scan stok pertama</a><a href="/mitra/stok/tambah" class="btn abu">Isi manual</a>']); ?>

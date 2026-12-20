@@ -1,0 +1,110 @@
+<?php
+/** @var Router $r */
+
+// ---------- umum & akun ----------
+$r->get('/', 'page_splash');
+$r->get('/masuk', 'auth_login_form');
+$r->post('/masuk', 'auth_login');
+$r->get('/daftar', 'auth_register_form');
+$r->post('/daftar', 'auth_register');
+$r->get('/otp', 'auth_otp_form');
+$r->post('/otp', 'auth_otp');
+$r->post('/otp/kirim-ulang', 'auth_otp_resend');
+$r->get('/lupa-sandi', 'auth_forgot_form');
+$r->post('/lupa-sandi', 'auth_forgot');
+$r->get('/reset-sandi', 'auth_reset_form');
+$r->post('/reset-sandi', 'auth_reset');
+$r->post('/keluar', 'auth_logout');
+$r->get('/syarat', 'page_terms');
+$r->get('/tentang', 'page_about');
+$r->get('/bantuan', 'page_help');
+$r->get('/pasang', 'page_install');
+
+// ---------- pembeli ----------
+$r->get('/beranda', 'buyer_home');
+$r->get('/kategori', 'buyer_categories');
+$r->get('/cari', 'buyer_search');
+$r->get('/produk/{id}', 'buyer_product');
+$r->get('/toko/{id}', 'buyer_store');
+$r->post('/favorit/{id}', 'buyer_favorite_toggle');
+$r->get('/favorit', 'buyer_favorites');
+$r->get('/keranjang', 'cart_show');
+$r->post('/keranjang/tambah', 'cart_add');
+$r->post('/keranjang/ubah', 'cart_update');
+$r->post('/keranjang/hapus', 'cart_remove');
+$r->post('/keranjang/jam', 'cart_slot');
+$r->post('/keranjang/paket', 'cart_add_bundle');
+$r->post('/checkout', 'order_checkout');
+$r->get('/bayar/{id}', 'order_pay');
+$r->get('/bayar/{id}/status', 'order_pay_status');
+$r->post('/bayar/{id}/konfirmasi', 'order_pay_confirm');
+$r->post('/bayar/{id}/batal', 'order_pay_cancel');
+$r->get('/pesanan', 'order_list');
+$r->get('/pesanan/{code}', 'order_detail');
+$r->get('/pesanan/{code}/ulasan', 'order_review_form');
+$r->post('/pesanan/{code}/ulasan', 'order_review');
+$r->post('/pesanan/{code}/beli-lagi', 'order_reorder');
+$r->get('/chat/{id}', 'chat_buyer');
+$r->post('/chat/{id}', 'chat_buyer_send');
+$r->get('/nova', 'nova_page');
+$r->post('/nova', 'nova_ask');
+$r->get('/saya', 'buyer_me');
+$r->get('/pengaturan', 'account_settings');
+$r->post('/pengaturan', 'account_settings_save');
+$r->get('/profil', 'account_profile');
+$r->post('/profil', 'account_profile_save');
+$r->get('/notifikasi', 'notif_list');
+
+// ---------- mitra toko ----------
+$r->get('/mitra', 'mitra_home');
+$r->get('/mitra/stok', 'mitra_stock');
+$r->get('/mitra/stok/scan', 'mitra_scan');
+$r->get('/mitra/stok/tambah', 'mitra_stock_form');
+$r->post('/mitra/stok/tambah', 'mitra_stock_save');
+$r->get('/mitra/produk/{id}', 'mitra_product');
+$r->post('/mitra/batch/{id}/tarik', 'mitra_batch_withdraw');
+$r->get('/mitra/prediksi', 'mitra_predict_index');
+$r->get('/mitra/prediksi/{id}', 'mitra_predict');
+$r->post('/mitra/prediksi/{id}', 'mitra_publish');
+$r->post('/mitra/listing/{id}/nonaktif', 'mitra_listing_off');
+$r->get('/mitra/kalender', 'mitra_calendar');
+$r->get('/mitra/pesanan', 'mitra_orders');
+$r->post('/mitra/pesanan/{id}/siap', 'mitra_order_ready');
+$r->get('/mitra/verifikasi', 'mitra_verify_form');
+$r->post('/mitra/verifikasi', 'mitra_verify');
+$r->get('/mitra/serah/{id}', 'mitra_handover');
+$r->post('/mitra/serah/{id}', 'mitra_handover_done');
+$r->get('/mitra/laporan', 'report_show');
+$r->get('/mitra/laporan/pdf', 'report_pdf');
+$r->get('/mitra/dana', 'mitra_payout');
+$r->post('/mitra/dana', 'mitra_payout_request');
+$r->get('/mitra/rekening', 'mitra_bank_form');
+$r->post('/mitra/rekening', 'mitra_bank_save');
+$r->get('/mitra/akun', 'mitra_account');
+$r->get('/mitra/profil', 'mitra_profile_form');
+$r->post('/mitra/profil', 'mitra_profile_save');
+$r->get('/mitra/chat', 'chat_store_list');
+$r->get('/mitra/chat/{id}', 'chat_store');
+$r->post('/mitra/chat/{id}', 'chat_store_send');
+$r->get('/mitra/notifikasi', 'notif_list');
+
+// ---------- pengaturan akun lanjutan ----------
+$r->post('/profil/foto/hapus', 'akun_foto_hapus');
+$r->get('/akun/sandi', 'akun_sandi_form');
+$r->post('/akun/sandi', 'akun_sandi');
+$r->get('/akun/nomor', 'akun_nomor_form');
+$r->post('/akun/nomor', 'akun_nomor');
+$r->get('/akun/nomor/verifikasi', 'akun_nomor_otp_form');
+$r->post('/akun/nomor/verifikasi', 'akun_nomor_otp');
+$r->post('/akun/nomor/kirim-ulang', 'akun_nomor_kirim_ulang');
+$r->get('/akun/keamanan', 'akun_keamanan');
+$r->post('/akun/keamanan/keluar-semua', 'akun_keluar_semua');
+$r->get('/akun/preferensi', 'akun_preferensi_form');
+$r->post('/akun/preferensi', 'akun_preferensi');
+$r->get('/akun/privasi', 'akun_privasi');
+$r->get('/akun/privasi/unduh', 'akun_unduh_data');
+$r->post('/akun/hapus', 'akun_hapus');
+$r->get('/mitra/operasional', 'mitra_operasional_form');
+$r->post('/mitra/operasional', 'mitra_operasional');
+$r->post('/mitra/profil/logo/hapus', 'mitra_logo_hapus');
+$r->post('/mitra/produk/{id}/foto', 'mitra_product_photo');

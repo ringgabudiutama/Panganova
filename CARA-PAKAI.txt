@@ -1,0 +1,56 @@
+PANGANOVA - CARA PAKAI (Windows)
+================================
+
+A. CARA CEPAT (2 kali klik)
+   1. Klik dua kali SETUP-DATABASE.bat
+      - isi port (Enter saja kalau 5432), user (Enter saja kalau postgres),
+        dan password yang kamu pakai buat buka pgAdmin.
+      - database "panganova" otomatis dibuat dan diisi data demo.
+   2. Klik dua kali JALANKAN.bat
+      - browser otomatis terbuka di http://localhost:8123
+
+B. KALAU MAU LEWAT pgAdmin SENDIRI
+   1. Buka pgAdmin > klik kanan "Databases" > Create > Database...
+      Nama: panganova > Save.
+   2. Klik kanan database "panganova" > Query Tool.
+   3. Klik ikon folder (Open File) > pilih database\panganova_lengkap.sql
+   4. Tekan F5 (Execute). Tunggu sampai muncul "Query returned successfully".
+   5. Buat file config\db-lokal.txt berisi 3 baris:
+        5432
+        postgres
+        PASSWORD_PGADMIN_KAMU
+   6. Klik dua kali JALANKAN.bat
+
+AKUN DUMMY (semua data fiktif, hanya untuk mencoba alur)
+   Pembeli (sandi nova12345):
+     081234567890  Ringga Budi   -> punya pesanan di semua status:
+                                    PNV-24821 siap diambil (PIN 4821), PNV-24822 disiapkan,
+                                    PNV-24823 menunggu bayar QRIS (batas 15 menit sejak database diisi),
+                                    PNV-24790 dibatalkan, puluhan pesanan selesai, 2 barang di keranjang
+     081234500001  Sinta   081234500002  Bayu   081234500003  Dewi   081234500004  Andi
+   Mitra toko (sandi mitra12345):
+     081200000001  Toko Berkah  -> pesanan Sinta (PIN 3307, bayar tunai) dan Bayu (PIN 5512)
+     081200000002  Kios Bu Sri  -> pesanan Ringga (PIN 7310) dan Dewi (PIN 9024)
+   Produk dummy hanya yang punya foto (7 produk). Tambah produk lain lewat akun toko:
+   Stok > Scan stok / Tambah stok, lalu pilih foto produknya.
+   Jam ambil pesanan dummy dihitung dari jam saat database diisi. Kalau data sudah
+   "basi" (pesanan lewat jam ambil jadi dibatalkan), isi ulang database lagi.
+
+NOVA AI BISA DITANYA APA SAJA (opsional)
+   Tanpa kunci AI, Nova hanya bisa menjawab soal belanja (mode hemat).
+   Supaya bisa ditanya apa saja, sambungkan ke layanan AI:
+   1. Buka https://aistudio.google.com/apikey , masuk pakai akun Google, klik "Create API key".
+      (Gemini punya kuota gratis; batas pemakaiannya ditentukan Google.)
+   2. Buat file teks  config\ai-lokal.txt  berisi 2 baris:
+        gemini
+        KUNCI_API_KAMU
+      (Bisa juga baris 1 = claude atau openai, sesuai kunci yang kamu punya.
+       Baris 3 opsional = nama model. Kosongkan saja, model dipilih otomatis.)
+   3. Muat ulang halaman Nova. Tulisan di atas berubah jadi "Online · bisa ditanya apa saja".
+   Jangan kirim file ai-lokal.txt ke siapa pun, isinya kunci rahasia.
+
+KALAU ADA MASALAH
+   - "Database belum tersambung" di browser: cek password di config\db-lokal.txt
+     dan pastikan PostgreSQL menyala (di pgAdmin servernya bisa dibuka).
+   - "could not find driver": aktifkan extension=pdo_pgsql dan extension=pgsql di php.ini.
+   - Port 8123 dipakai aplikasi lain: ubah 8123 di JALANKAN.bat jadi 8080.
